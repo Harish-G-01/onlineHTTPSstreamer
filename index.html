@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online IPTV Player</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>Online IPTV Player</h1>
+                <div class="header-controls">
+                    <input 
+                        type="text" 
+                        id="playlistUrl" 
+                        placeholder="Enter playlist URL..." 
+                        class="url-input"
+                    />
+                    <input 
+                        type="text" 
+                        id="playlistName" 
+                        placeholder="Playlist name..." 
+                        class="url-input playlist-name"
+                    />
+                    <button id="loadUrlBtn" class="load-url-btn">Load URL</button>
+                    <button id="savePlaylistBtn" class="load-url-btn" style="background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);">Save</button>
+                    <label class="file-upload-label">
+                        <input type="file" id="playlistFile" accept=".m3u,.m3u8" />
+                        <span>Upload File</span>
+                    </label>
+                    <button id="playlistsMenuBtn" class="load-url-btn" title="View saved playlists">☰ Playlists</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Playlists Modal -->
+        <div class="modal" id="playlistsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Saved Playlists</h2>
+                    <button class="modal-close" id="closePlaylistsModal">&times;</button>
+                </div>
+                <div class="modal-body" id="playlistsList">
+                    <p class="empty-state-modal">No playlists saved</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2 id="currentPlaylistTitle">Channels</h2>
+                </div>
+                <div class="search-box">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Search channels..." 
+                        class="search-input"
+                    />
+                </div>
+                <div class="channel-list" id="channelList">
+                    <div class="empty-state">
+                        <p>Upload a .m3u or .m3u8 file to get started</p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Player Section -->
+            <section class="player-section">
+                <div class="player-wrapper">
+                    <div class="player-header">
+                        <h2 id="currentChannelName">No Channel Selected</h2>
+                        <button id="favoriteBtn" class="favorite-btn" title="Add to Favorites">
+                            <span class="favorite-icon">☆</span>
+                        </button>
+                    </div>
+                    <video id="videoPlayer" class="video-player" controls controlsList="nodownload"></video>
+                    <div class="player-error" id="playerError"></div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
